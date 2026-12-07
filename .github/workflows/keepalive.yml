@@ -1,5 +1,6 @@
 # Supabase (plan gratis) pausa el proyecto tras 7 días sin actividad.
-# Esto hace una consulta cada 3 días para que nunca se pause.
+# Esto escribe un "latido" real en la base cada 3 días para que nunca se pause.
+# (Una consulta rechazada por permisos NO cuenta como actividad para Supabase.)
 # Además, si el repo lleva 30+ días sin cambios, hace un commit vacío,
 # porque GitHub apaga las tareas programadas de repos inactivos por 60 días.
 name: Mantener Supabase activo
@@ -16,13 +17,17 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Consultar Supabase
+      - name: Escribir latido en Supabase
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://zwghcvcpxoavqscldngp.supabase.co/rest/v1/items?select=id&limit=1" \
-            -H "apikey: sb_publishable_ES1bhE1AOUp5V-XYSs3aWA_OTctTySW")
-          echo "Respuesta: $code"
-          [ "$code" != "000" ] && [ "$code" -lt 500 ]
+          resp=$(curl -sS --fail-with-body -m 30 -X PATCH \
+            "https://zwghcvcpxoavqscldngp.supabase.co/rest/v1/heartbeat?id=eq.1" \
+            -H "apikey: sb_publishable_ES1bhE1AOUp5V-XYSs3aWA_OTctTySW" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=representation" \
+            -d "{\"pinged_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}")
+          echo "Respuesta: $resp"
+          # Debe regresar la fila actualizada; si no, falla (y GitHub manda correo).
+          echo "$resp" | grep -q pinged_at
 
       - uses: actions/checkout@v4
 

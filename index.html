@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,31 +9,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <div id="app"></div>
 
   <dialog id="item-dialog">
     <form id="item-form" method="dialog">
-      <h2 id="dialog-title">Agregar</h2>
+      <h2 id="dialog-title">Add</h2>
 
       <label class="field">
-        <span>Nombre del producto</span>
+        <span>Product name</span>
         <input name="name" required maxlength="140" autocomplete="off">
       </label>
 
       <div class="field">
-        <span>Foto</span>
+        <span>Photo</span>
         <div class="photo-picker">
           <div class="photo-preview" id="photo-preview"></div>
           <div class="photo-actions">
             <label class="btn btn-ghost">
-              Subir foto
+              Upload photo
               <input type="file" name="photo_file" accept="image/*" hidden>
             </label>
-            <input name="photo_url" type="url" placeholder="o pega el link de una imagen" autocomplete="off">
-            <button type="button" class="link-btn" id="photo-clear">Quitar foto</button>
+            <input name="photo_url" type="url" placeholder="or paste an image link" autocomplete="off">
+            <button type="button" class="link-btn" id="photo-clear">Remove photo</button>
           </div>
         </div>
       </div>
@@ -44,7 +44,7 @@
       </label>
 
       <div class="field" id="tier-field">
-        <span>Precio</span>
+        <span>Price</span>
         <div class="tiers" id="form-tiers">
           <button type="button" data-tier="1">$</button>
           <button type="button" data-tier="2">$$</button>
@@ -55,57 +55,57 @@
       </div>
 
       <label class="field" id="price-field">
-        <span>Precio (MXN)</span>
+        <span>Price (MXN)</span>
         <input name="price" type="text" inputmode="decimal" placeholder="$0" autocomplete="off">
       </label>
 
       <div class="field">
-        <span>Prioridad</span>
+        <span>Priority</span>
         <div class="stars stars-lg" id="form-stars"></div>
         <small id="form-priority-label" class="muted"></small>
       </div>
 
       <div class="field-row" id="size-color-fields">
         <label class="field">
-          <span>Talla</span>
+          <span>Size</span>
           <input name="size" maxlength="40" autocomplete="off" placeholder="M, 27, 32x30…">
         </label>
         <label class="field">
           <span>Color</span>
-          <input name="color" maxlength="60" autocomplete="off" placeholder="Negro, beige…">
+          <input name="color" maxlength="60" autocomplete="off" placeholder="Black, beige…">
         </label>
       </div>
 
       <label class="field" id="room-field">
-        <span>Cuarto</span>
-        <input name="room" list="rooms" autocomplete="off" placeholder="Cocina, Sala…">
+        <span>Room</span>
+        <input name="room" list="rooms" autocomplete="off" placeholder="Kitchen, Living room…">
         <datalist id="rooms"></datalist>
       </label>
 
       <div class="field">
         <span>Extras</span>
         <div id="extras-list"></div>
-        <button type="button" class="btn btn-ghost add-extra" id="add-extra">+ Agregar extra</button>
+        <button type="button" class="btn btn-ghost add-extra" id="add-extra">+ Add extra</button>
       </div>
 
       <label class="field">
-        <span>Notas</span>
-        <textarea name="notes" rows="3" maxlength="1000" placeholder="Modelo, tienda, detalles…"></textarea>
+        <span>Notes</span>
+        <textarea name="notes" rows="3" maxlength="1000" placeholder="Model, store, details…"></textarea>
       </label>
 
       <p class="form-error" id="form-error"></p>
 
       <div class="dialog-actions">
-        <button type="button" class="link-btn danger" id="delete-btn">Borrar</button>
+        <button type="button" class="link-btn danger" id="delete-btn">Delete</button>
         <span class="spacer"></span>
-        <button type="button" class="btn btn-ghost" id="cancel-btn">Cancelar</button>
-        <button type="submit" class="btn" id="save-btn">Guardar</button>
+        <button type="button" class="btn btn-ghost" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn" id="save-btn">Save</button>
       </div>
     </form>
   </dialog>
 
-  <script src="config.js?v=5"></script>
+  <script src="config.js?v=6"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

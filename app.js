@@ -13,24 +13,24 @@
   };
 
   const PRIORITIES = {
-    4: { label: "Need it", es: "Lo necesito" },
-    3: { label: "Want it", es: "Lo quiero mucho" },
-    2: { label: "Nice to have", es: "Me gustaría" },
-    1: { label: "Someday", es: "Algún día" },
+    4: { label: "Need it", es: "Top priority" },
+    3: { label: "Want it", es: "Really want it" },
+    2: { label: "Nice to have", es: "Would be nice" },
+    1: { label: "Someday", es: "Maybe later" },
   };
 
   const PRICE_TIERS = {
-    1: "Menos de $5,000",
-    2: "De $5,000 a $10,000",
-    3: "De $10,000 a $15,000",
-    4: "Más de $15,000",
+    1: "Under $5,000",
+    2: "$5,000 – $10,000",
+    3: "$10,000 – $15,000",
+    4: "Over $15,000",
   };
 
   function tierHtml(tier) {
     return `<span class="tier" title="${PRICE_TIERS[tier]}">${"$".repeat(tier)}<span class="off">${"$".repeat(4 - tier)}</span></span>`;
   }
 
-  const DEFAULT_ROOMS = ["Cocina", "Sala", "Comedor", "Recámara", "Baño", "General"];
+  const DEFAULT_ROOMS = ["Kitchen", "Living room", "Dining room", "Bedroom", "Bathroom", "General"];
 
   // ---------- Data stores ----------
 
@@ -39,18 +39,18 @@
     const now = Date.now();
     const day = 86400000;
     const seed = [
-      { list: "barbara", name: "Bolsa de piel café", price_tier: 1, extras: [{ name: "Cartera a juego", detail: "Café", link: "" }, { name: "Llavero de piel", detail: "", link: "" }], priority: 4, notes: "Tamaño mediano, que quepa la laptop", link: "https://example.com", updated_at: now - 2 * day },
-      { list: "barbara", name: "Perfume", price_tier: 1, priority: 3, notes: "El de 100 ml", updated_at: now - 5 * day },
-      { list: "barbara", name: "Clases de cerámica", priority: 2, updated_at: now - 1 * day },
+      { list: "barbara", name: "Brown leather bag", price_tier: 1, extras: [{ name: "Matching wallet", detail: "Brown", link: "" }, { name: "Leather keychain", detail: "", link: "" }], priority: 4, notes: "Medium size, fits a laptop", link: "https://example.com", updated_at: now - 2 * day },
+      { list: "barbara", name: "Perfume", price_tier: 1, priority: 3, notes: "The 100 ml one", updated_at: now - 5 * day },
+      { list: "barbara", name: "Pottery classes", priority: 2, updated_at: now - 1 * day },
       { list: "barbara", name: "Libro de recetas", priority: 1, updated_at: now - 9 * day, received: true, received_at: now - day },
-      { list: "carlos", name: "Audífonos inalámbricos", price_tier: 2, priority: 4, notes: "Con cancelación de ruido", updated_at: now - 3 * day },
-      { list: "carlos", name: "Tenis para correr", price_tier: 1, priority: 3, size: "27", color: "Blanco", updated_at: now - 6 * day },
-      { list: "carlos", name: "Cafetera de goteo", priority: 2, updated_at: now - 4 * day },
-      { list: "home", name: "Sartén antiadherente", price: 890, priority: 4, room: "Cocina", updated_at: now - day },
-      { list: "home", name: "Lámpara de pie", price: 1750, priority: 3, room: "Sala", notes: "Luz cálida", updated_at: now - 2 * day },
-      { list: "home", name: "Juego de toallas", priority: 3, room: "Baño", updated_at: now - 7 * day },
-      { list: "home", name: "Tapete", priority: 2, room: "Recámara", updated_at: now - 8 * day },
-      { list: "home", name: "Plantas", priority: 1, room: "General", updated_at: now - 10 * day },
+      { list: "carlos", name: "Wireless headphones", price_tier: 2, priority: 4, notes: "Noise cancelling", updated_at: now - 3 * day },
+      { list: "carlos", name: "Running shoes", price_tier: 1, priority: 3, size: "9", color: "White", updated_at: now - 6 * day },
+      { list: "carlos", name: "Drip coffee maker", priority: 2, updated_at: now - 4 * day },
+      { list: "home", name: "Non-stick pan", price: 890, priority: 4, room: "Kitchen", updated_at: now - day },
+      { list: "home", name: "Floor lamp", price: 1750, priority: 3, room: "Living room", notes: "Warm light", updated_at: now - 2 * day },
+      { list: "home", name: "Towel set", priority: 3, room: "Bathroom", updated_at: now - 7 * day },
+      { list: "home", name: "Rug", priority: 2, room: "Bedroom", updated_at: now - 8 * day },
+      { list: "home", name: "Plants", priority: 1, room: "General", updated_at: now - 10 * day },
     ].map((it) => ({
       id: crypto.randomUUID(),
       link: "", photo_url: "", notes: "", price: null, price_tier: null, extras: [], room: null, size: "", color: "",
@@ -140,7 +140,7 @@
   const state = {
     session: null,
     items: [],
-    roomFilter: "Todo",
+    roomFilter: "All",
     openExtras: new Set(),
   };
 
@@ -164,7 +164,7 @@
     }
   };
 
-  const dateFmt = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric" });
+  const dateFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric" });
   const fmtDate = (iso) => (iso ? dateFmt.format(new Date(iso)) : "");
 
   const priceFmt = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 2, minimumFractionDigits: 0 });
@@ -183,7 +183,7 @@
   }
 
   function starsHtml(priority, id) {
-    let html = `<span class="stars" role="radiogroup" aria-label="Prioridad">`;
+    let html = `<span class="stars" role="radiogroup" aria-label="Priority">`;
     for (let n = 1; n <= 4; n++) {
       html += `<button type="button" class="star ${n <= priority ? "on" : ""}" data-star="${n}" ${id ? `data-id="${id}"` : ""}
         role="radio" aria-checked="${n === priority}" title="${n} · ${PRIORITIES[n].label}">★</button>`;
@@ -212,7 +212,7 @@
       state.items = await store.list();
     } catch (e) {
       console.error(e);
-      toast("No se pudo cargar la lista");
+      toast("Couldn't load the list");
     }
     render();
   }
@@ -227,12 +227,12 @@
       `<a class="tab theme-${key} ${current === key ? "active" : ""}" href="#/${key}">${l.name}</a>`).join("");
 
     app.innerHTML = `
-      ${DEMO ? `<div class="demo-banner">Modo demo · los cambios solo se guardan en este navegador</div>` : ""}
+      ${DEMO ? `<div class="demo-banner">Demo mode · changes are only saved in this browser</div>` : ""}
       <header class="topbar">
         <div class="wrap">
           <a class="brand" href="#/">Wish List</a>
           <nav class="tabs">${tabs}</nav>
-          ${DEMO ? "" : `<button class="link-btn logout" data-action="logout">Salir</button>`}
+          ${DEMO ? "" : `<button class="link-btn logout" data-action="logout">Log out</button>`}
         </div>
       </header>
       <main class="wrap ${current ? `theme-${current}` : ""}">${current ? listView(current) : homeView()}</main>`;
@@ -243,7 +243,7 @@
       const n = state.items.filter((i) => i.list === key && !i.received).length;
       return `<a class="tile theme-${key}" href="#/${key}">
         <h2>${l.name}</h2>
-        <p>${n} en la lista</p>
+        <p>${n} on the list</p>
       </a>`;
     }).join("");
 
@@ -260,11 +260,11 @@
       </section>
       <section class="list-tiles">${tiles}</section>
       <section class="legend">
-        <h3>Prioridad</h3>
+        <h3>Priority</h3>
         ${legend}
       </section>
       <section class="legend">
-        <h3>Precio</h3>
+        <h3>Price</h3>
         ${[1, 2, 3, 4].map((t) => `
           <div class="legend-row">
             ${tierHtml(t)}
@@ -283,29 +283,29 @@
     let items = state.items.filter((i) => i.list === key);
     let chips = "";
     if (key === "home") {
-      const rooms = ["Todo", ...new Set(items.map((i) => i.room || "General"))];
-      if (!rooms.includes(state.roomFilter)) state.roomFilter = "Todo";
+      const rooms = ["All", ...new Set(items.map((i) => i.room || "General"))];
+      if (!rooms.includes(state.roomFilter)) state.roomFilter = "All";
       chips = `<div class="chips">${rooms.map((r) =>
         `<button class="chip ${r === state.roomFilter ? "active" : ""}" data-room="${esc(r)}">${esc(r)}</button>`).join("")}</div>`;
-      if (state.roomFilter !== "Todo") items = items.filter((i) => (i.room || "General") === state.roomFilter);
+      if (state.roomFilter !== "All") items = items.filter((i) => (i.room || "General") === state.roomFilter);
     }
 
     const { pending, received } = sortItems(items);
     const n = pending.length;
 
     const body = !items.length
-      ? `<div class="empty">Todavía no hay nada aquí.<br><br><button class="btn btn-ghost" data-action="add">+ Agregar el primero</button></div>`
+      ? `<div class="empty">Nothing here yet.<br><br><button class="btn btn-ghost" data-action="add">+ Add the first one</button></div>`
       : `<div class="grid">${pending.map(cardHtml).join("")}</div>
-         ${received.length ? `<div class="section-label">Recibidos · ${received.length}</div>
+         ${received.length ? `<div class="section-label">Received · ${received.length}</div>
          <div class="grid">${received.map(cardHtml).join("")}</div>` : ""}`;
 
     return `
       <div class="list-head">
         <div>
           <h1>${LISTS[key].name}</h1>
-          <p>${n} en la lista${received.length ? ` · ${received.length} recibido${received.length === 1 ? "" : "s"}` : ""}</p>
+          <p>${n} on the list${received.length ? ` · ${received.length} received` : ""}</p>
         </div>
-        <button class="btn" data-action="add">+ Agregar</button>
+        <button class="btn" data-action="add">+ Add</button>
       </div>
       ${chips}
       ${body}
@@ -317,14 +317,14 @@
     const link = safeUrl(it.link);
     return `
       <article class="card ${it.received ? "is-received" : ""}">
-        <button type="button" class="photo ${photo ? "has-img" : ""}" data-edit="${it.id}" aria-label="Editar ${esc(it.name)}">
+        <button type="button" class="photo ${photo ? "has-img" : ""}" data-edit="${it.id}" aria-label="Edit ${esc(it.name)}">
           ${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : `<span class="placeholder">${esc((it.name || "?").trim()[0]?.toUpperCase())}</span>`}
         </button>
         <div class="body">
           <div class="title-row">
             <h3>${esc(it.name)}</h3>
             <button type="button" class="check" data-check="${it.id}" aria-pressed="${!!it.received}"
-              title="${it.received ? "Recibido · desmarcar" : "Marcar como recibido"}">✓</button>
+              title="${it.received ? "Received · undo" : "Mark as received"}">✓</button>
           </div>
           ${it.list === "home"
             ? (it.price != null && it.price !== "" ? `<p class="price">${fmtPrice(it.price)}</p>` : "")
@@ -335,16 +335,16 @@
           </div>
           ${it.list === "home" && it.room ? `<span class="room-tag">${esc(it.room)}</span>` : ""}
           ${it.list !== "home" && (it.size || it.color) ? `<p class="specs">${[
-            it.size ? `<span><b>Talla</b> ${esc(it.size)}</span>` : "",
+            it.size ? `<span><b>Size</b> ${esc(it.size)}</span>` : "",
             it.color ? `<span><b>Color</b> ${esc(it.color)}</span>` : "",
           ].join("")}</p>` : ""}
           ${extrasHtml(it)}
-          ${it.notes ? `<p class="notes" data-notes title="Toca para ver completo">${esc(it.notes)}</p>` : ""}
+          ${it.notes ? `<p class="notes" data-notes title="Tap to see all">${esc(it.notes)}</p>` : ""}
           <div class="meta">
             ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(link))} ↗</a>` : ""}
-            <span>${it.received ? `Recibido ${fmtDate(it.received_at)}` : `Actualizado ${fmtDate(it.updated_at)}`}</span>
+            <span>${it.received ? `Received ${fmtDate(it.received_at)}` : `Updated ${fmtDate(it.updated_at)}`}</span>
           </div>
-          <button type="button" class="link-btn" data-edit="${it.id}" style="align-self:flex-start">Editar</button>
+          <button type="button" class="link-btn" data-edit="${it.id}" style="align-self:flex-start">Edit</button>
         </div>
       </article>`;
   }
@@ -374,10 +374,10 @@
       <div class="login">
         <form id="login-form">
           <h1>Wish List</h1>
-          <label class="field"><span>Correo</span><input name="email" type="email" autocomplete="username" required></label>
-          <label class="field"><span>Contraseña</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
+          <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
           <p class="form-error">${esc(error)}</p>
-          <button class="btn" type="submit">Entrar</button>
+          <button class="btn" type="submit">Log in</button>
         </form>
       </div>`;
     document.getElementById("login-form").addEventListener("submit", async (e) => {
@@ -390,7 +390,7 @@
         state.session = await store.getSession();
         await refresh();
       } catch (err) {
-        renderLogin("Correo o contraseña incorrectos");
+        renderLogin("Wrong email or password");
       }
     });
   }
@@ -407,7 +407,7 @@
       await store.update(id, patch);
     } catch (e) {
       console.error(e);
-      toast("No se pudo guardar");
+      toast("Couldn't save");
       refresh();
     }
   }
@@ -419,12 +419,12 @@
     const patch = { received, received_at: received ? new Date().toISOString() : null };
     Object.assign(it, patch);
     render();
-    toast(received ? "Marcado como recibido" : "Regresó a la lista");
+    toast(received ? "Marked as received" : "Back on the list");
     try {
       await store.update(id, patch);
     } catch (e) {
       console.error(e);
-      toast("No se pudo guardar");
+      toast("Couldn't save");
       refresh();
     }
   }
@@ -468,7 +468,7 @@
     formTier = t;
     formTiers.querySelectorAll("[data-tier]").forEach((b) =>
       b.setAttribute("aria-pressed", String(Number(b.dataset.tier) === t)));
-    document.getElementById("form-tier-label").textContent = t ? PRICE_TIERS[t] : "Opcional";
+    document.getElementById("form-tier-label").textContent = t ? PRICE_TIERS[t] : "Optional";
   }
 
   formTiers.addEventListener("click", (e) => {
@@ -484,10 +484,10 @@
     const row = document.createElement("div");
     row.className = "extra-row";
     row.innerHTML = `
-      <input class="x-name" placeholder="Nombre (funda, zapatos…)" maxlength="140" autocomplete="off" value="${esc(x.name || "")}">
-      <button type="button" class="x-remove" aria-label="Quitar extra">×</button>
-      <input class="x-detail" placeholder="Talla, color…" maxlength="120" autocomplete="off" value="${esc(x.detail || "")}">
-      <input class="x-link" placeholder="Link (opcional)" inputmode="url" autocomplete="off" value="${esc(x.link || "")}">`;
+      <input class="x-name" placeholder="Name (case, shoes…)" maxlength="140" autocomplete="off" value="${esc(x.name || "")}">
+      <button type="button" class="x-remove" aria-label="Remove extra">×</button>
+      <input class="x-detail" placeholder="Size, color…" maxlength="120" autocomplete="off" value="${esc(x.detail || "")}">
+      <input class="x-link" placeholder="Link (optional)" inputmode="url" autocomplete="off" value="${esc(x.link || "")}">`;
     row.querySelector(".x-remove").addEventListener("click", () => row.remove());
     extrasList.appendChild(row);
     return row;
@@ -514,7 +514,7 @@
     formError.textContent = "";
     const list = item?.list || route();
     dialog.className = `theme-${list}`;
-    document.getElementById("dialog-title").textContent = item ? "Editar" : `Agregar a ${LISTS[list].name}`;
+    document.getElementById("dialog-title").textContent = item ? "Edit" : `Add to ${LISTS[list].name}`;
     form.name.value = item?.name || "";
     form.link.value = item?.link || "";
     form.price.value = item?.price ?? "";
@@ -535,12 +535,12 @@
     document.getElementById("size-color-fields").hidden = isHome;
     form.size.value = item?.size || "";
     form.color.value = item?.color || "";
-    form.room.value = item?.room || (isHome && state.roomFilter !== "Todo" ? state.roomFilter : "");
+    form.room.value = item?.room || (isHome && state.roomFilter !== "All" ? state.roomFilter : "");
     document.getElementById("rooms").innerHTML = roomsInUse().map((r) => `<option value="${esc(r)}">`).join("");
 
     deleteBtn.hidden = !item;
     delete deleteBtn.dataset.armed;
-    deleteBtn.textContent = "Borrar";
+    deleteBtn.textContent = "Delete";
     dialog.showModal();
     if (!item) form.name.focus();
   }
@@ -559,7 +559,7 @@
       setPreview(URL.createObjectURL(pendingBlob));
     } catch (e) {
       console.error(e);
-      formError.textContent = "No se pudo leer esa imagen";
+      formError.textContent = "Couldn't read that image";
     }
   });
 
@@ -583,7 +583,7 @@
     if (!editing) return;
     if (!deleteBtn.dataset.armed) {
       deleteBtn.dataset.armed = "1";
-      deleteBtn.textContent = "¿Seguro? Toca otra vez para borrar";
+      deleteBtn.textContent = "Sure? Tap again to delete";
       return;
     }
     try {
@@ -591,10 +591,10 @@
       state.items = state.items.filter((i) => i.id !== editing.id);
       dialog.close();
       render();
-      toast("Borrado");
+      toast("Deleted");
     } catch (e) {
       console.error(e);
-      formError.textContent = "No se pudo borrar";
+      formError.textContent = "Couldn't delete";
     }
   });
 
@@ -627,7 +627,7 @@
         color: list === "home" ? null : form.color.value.trim(),
         updated_at: new Date().toISOString(),
       };
-      if (!data.name) throw new Error("Falta el nombre");
+      if (!data.name) throw new Error("Name is required");
       if (editing) {
         const saved = await store.update(editing.id, data);
         Object.assign(editing, saved);
@@ -637,10 +637,10 @@
       }
       dialog.close();
       render();
-      toast("Guardado");
+      toast("Saved");
     } catch (err) {
       console.error(err);
-      formError.textContent = err.message === "Falta el nombre" ? err.message : "No se pudo guardar. Intenta de nuevo.";
+      formError.textContent = err.message === "Name is required" ? err.message : "Couldn't save. Please try again.";
     } finally {
       saveBtn.disabled = false;
     }
